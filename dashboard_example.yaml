@@ -1,0 +1,33 @@
+# Example Lovelace card. Entity IDs assume the default device name and an install that has been renamed as noted; check yours under Settings → Entities.
+type: vertical-stack
+cards:
+  - type: entities
+    title: Bill cycle settings
+    entities:
+      - number.energy_bill_tracker_import_price
+      - number.energy_bill_tracker_export_price
+      - number.energy_bill_tracker_daily_supply_charge
+      - select.energy_bill_tracker_target_type
+      - number.energy_bill_tracker_target_kwh
+      - number.energy_bill_tracker_target_bill_negative_i_am_paid
+      - button.energy_bill_tracker_start_new_bill_cycle_now
+  - type: glance
+    title: This cycle
+    entities:
+      - sensor.energy_bill_tracker_grid_import_this_cycle
+      - sensor.energy_bill_tracker_grid_export_this_cycle
+      - sensor.energy_bill_tracker_solar_production_this_cycle
+      - sensor.energy_bill_tracker_net_energy_this_cycle
+  - type: entities
+    title: Bill and target
+    entities:
+      - sensor.energy_bill_tracker_bill_so_far
+      - sensor.energy_bill_tracker_projected_bill_at_cycle_end
+      - sensor.energy_bill_tracker_projected_net_energy_at_cycle_end
+      - sensor.energy_bill_tracker_projected_gap_to_target
+      - sensor.energy_bill_tracker_needed_per_day_to_hit_target
+      - binary_sensor.energy_bill_tracker_on_track_for_target
+      - sensor.energy_bill_tracker_days_remaining
+      - sensor.energy_bill_tracker_current_tariff_period
+      - sensor.energy_bill_tracker_recommended_export_limit
+      - switch.energy_bill_tracker_apply_export_limit_live

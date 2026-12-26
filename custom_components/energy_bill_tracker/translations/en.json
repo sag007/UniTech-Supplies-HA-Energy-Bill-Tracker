@@ -1,0 +1,171 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Energy sources",
+        "description": "Choose how your grid and solar are measured. You pick the actual sensors on the next screens.",
+        "data": {
+          "grid_mode": "Grid measurement",
+          "solar_mode": "Solar measurement"
+        }
+      },
+      "grid_power": {
+        "title": "Grid power sensor",
+        "description": "One power sensor for the grid connection. Positive = importing, negative = exporting. Tick invert if yours is the other way round.",
+        "data": {
+          "grid_power_entity": "Grid power sensor",
+          "grid_invert": "Invert sign (positive = export)"
+        }
+      },
+      "grid_energy": {
+        "title": "Grid energy counters",
+        "description": "Two cumulative kWh counters from your meter.",
+        "data": {
+          "grid_import_energy_entity": "Import energy (kWh counter)",
+          "grid_export_energy_entity": "Export energy (kWh counter)"
+        }
+      },
+      "solar_power": {
+        "title": "Solar power sensor",
+        "data": { "solar_power_entity": "Solar production power sensor" }
+      },
+      "solar_energy": {
+        "title": "Solar energy counter",
+        "data": { "solar_energy_entity": "Solar production energy (kWh counter)" }
+      },
+      "tariff": {
+        "title": "Provider, tariff and target",
+        "description": "Pick your provider's plan to load its time-of-use rates, or choose flat rate and enter prices yourself. Rates are a snapshot: check them against your bill. Prices, supply charge and target can be changed any time afterwards. The target is positive when you want to come out ahead: kWh = net energy exported, dollars = money earned after the supply charge.",
+        "data": {
+          "currency": "Currency symbol",
+          "provider": "Provider / plan",
+          "postcode": "Postcode (optional, for reference)",
+          "import_price": "Import price per kWh (flat rate only)",
+          "export_price": "Export (feed-in) price per kWh (flat rate only)",
+          "daily_supply": "Daily supply charge",
+          "cycle_days": "Bill cycle length (days)",
+          "cycle_start": "Current bill cycle started on",
+          "target_mode": "Target type",
+          "target_value": "Target (kWh mode: net kWh imported, negative = you export more than you import. Money mode: the bill you want; negative = you are paid)"
+        }
+      },
+      "custom_tariff": {
+        "title": "Custom tariff",
+        "description": "Paste your tariff as JSON. See the README for the format.",
+        "data": { "custom_tariff": "Tariff JSON" }
+      },
+      "export_control": {
+        "title": "Export control (optional)",
+        "description": "Leave blank to only track. If you choose your export-limit input_number, the tracker recommends a limit to hit your target. It starts in dry-run mode and writes nothing until you turn on the live switch. It never changes your minimum battery charge.",
+        "data": {
+          "export_limit_entity": "Export limit (input_number, watts)",
+          "battery_soc_entity": "Battery state of charge sensor",
+          "max_export_w": "Maximum export power (W)"
+        }
+      }
+    },
+    "error": {
+      "invalid_tariff": "That tariff could not be read. Check the JSON."
+    }
+  },
+  "options": {
+    "error": {
+      "invalid_tariff": "That tariff could not be read. Check the JSON."
+    },
+    "step": {
+      "init": {
+        "title": "Change settings",
+        "data": {
+          "grid_mode": "Grid measurement",
+          "grid_power_entity": "Grid power sensor",
+          "grid_invert": "Invert grid sign",
+          "grid_import_energy_entity": "Import energy counter",
+          "grid_export_energy_entity": "Export energy counter",
+          "solar_mode": "Solar measurement",
+          "solar_power_entity": "Solar power sensor",
+          "solar_energy_entity": "Solar energy counter",
+          "currency": "Currency symbol",
+          "provider": "Provider / plan",
+          "postcode": "Postcode (optional)",
+          "custom_tariff": "Custom tariff JSON",
+          "export_limit_entity": "Export limit (input_number)",
+          "battery_soc_entity": "Battery state of charge sensor",
+          "max_export_w": "Maximum export power (W)"
+        }
+      }
+    }
+  },
+  "selector": {
+    "grid_mode": {
+      "options": {
+        "power": "One power sensor (W/kW, negative = export)",
+        "energy": "Two energy counters (import and export kWh)"
+      }
+    },
+    "solar_mode": {
+      "options": {
+        "none": "No solar",
+        "power": "Power sensor (W/kW)",
+        "energy": "Energy counter (kWh)"
+      }
+    },
+    "target_mode": {
+      "options": {
+        "kwh": "Net energy exported (kWh)",
+        "dollars": "Money earned after supply charge"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "import_kwh": { "name": "Grid import this cycle" },
+      "export_kwh": { "name": "Grid export this cycle" },
+      "solar_kwh": { "name": "Solar production this cycle" },
+      "net_kwh": { "name": "Net energy this cycle" },
+      "projected_net_kwh": { "name": "Projected net energy at cycle end" },
+      "net_vs_target": { "name": "Projected gap to target" },
+      "daily_net_budget": { "name": "Needed per day to hit target" },
+      "import_cost": { "name": "Import cost" },
+      "export_credit": { "name": "Export credit" },
+      "supply_cost": { "name": "Supply charge so far" },
+      "bill_estimate": { "name": "Bill so far" },
+      "projected_bill": { "name": "Projected bill at cycle end" },
+      "days_remaining": { "name": "Days remaining" },
+      "cycle_progress": { "name": "Cycle progress" },
+      "current_period": { "name": "Current tariff period" },
+      "current_import_price": { "name": "Current import price" },
+      "current_export_price": { "name": "Current export price" },
+      "recommended_export_limit": { "name": "Recommended export limit" }
+    },
+    "binary_sensor": {
+      "on_track": { "name": "On track for target" }
+    },
+    "number": {
+      "import_price": { "name": "Import price" },
+      "export_price": { "name": "Export price" },
+      "daily_supply": { "name": "Daily supply charge" },
+      "target_kwh": { "name": "Target net kWh (negative = I am owed)" },
+      "target_bill": { "name": "Target bill (negative = I am paid)" },
+      "last_bill_amount": { "name": "Last bill amount" },
+      "cycle_days": { "name": "Bill cycle length" },
+      "opening_balance": { "name": "Opening balance (charges before tracking)" },
+      "opening_export_kwh": { "name": "Opening net kWh exported (before tracking)" },
+      "ahead_cap_w": { "name": "Export cap when ahead of target" },
+      "min_export_price": { "name": "Minimum export price to export" }
+    },
+    "date": {
+      "cycle_start_date": { "name": "Bill cycle start" },
+      "last_bill_end": { "name": "Last bill period end" }
+    },
+    "select": {
+      "target_mode": { "name": "Target type" }
+    },
+    "switch": {
+      "control_live": { "name": "Apply export limit (live)" }
+    },
+    "button": {
+      "new_cycle": { "name": "Start new bill cycle now" },
+      "target_from_last_bill": { "name": "Set target bill to last bill" }
+    }
+  }
+}

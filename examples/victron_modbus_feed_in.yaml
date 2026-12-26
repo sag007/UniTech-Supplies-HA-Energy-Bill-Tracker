@@ -1,0 +1,20 @@
+# Example: push the Energy Bill Tracker's feed-in limit helper to a Victron
+# via Modbus. Adjust the helper entity, hub name, slave (unit) id and register
+# for your own system. Test with a low-risk value first.
+#
+# 1. Create a helper: input_number.set_maximum_grid_feed_in_limit
+#    (min 0, max 12000, step 100, unit W).
+# 2. Choose that helper as the "export limit entity" in the tracker's options.
+# 3. Add an automation like this so the value reaches the inverter.
+automation:
+  - alias: "Set - Maximum Feed In"
+    trigger:
+      - platform: state
+        entity_id: input_number.set_maximum_grid_feed_in_limit
+    action:
+      - service: modbus.write_register
+        data:
+          hub: victron
+          unit: 100            # your GX device / system unit id
+          address: 2706        
+          value: "{{ states('input_number.set_maximum_grid_feed_in_limit') | int(0) }}"

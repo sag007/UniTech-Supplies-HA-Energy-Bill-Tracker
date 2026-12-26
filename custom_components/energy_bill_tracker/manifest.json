@@ -1,0 +1,15 @@
+{
+  "domain": "energy_bill_tracker",
+  "name": "Energy Bill Tracker",
+  "codeowners": [
+    "@sag007"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/sag007/UniTech-Supplies-HA-Energy-Bill-Tracker",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/sag007/UniTech-Supplies-HA-Energy-Bill-Tracker/issues",
+  "requirements": [],
+  "version": "1.3.1"
+}
