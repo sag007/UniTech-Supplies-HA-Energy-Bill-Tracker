@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-The MIT licence above covers the source code only. The "Unitech Supplies" name
-and logo (custom_components/energy_bill_tracker/brand/) are trademarks of
-Unitech Supplies and are not licensed for use as your own branding. Please
-keep the credit and logo when redistributing this integration unchanged, and
-replace them if you publish a modified fork under a different name.

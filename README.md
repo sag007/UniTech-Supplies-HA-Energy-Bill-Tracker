@@ -167,4 +167,4 @@ pytest
 
 ## Credits and licence
 
-Built by [Unitech Supplies](https://unitech-supplies.com). Code is MIT licensed (see `LICENSE`); the Unitech name and logo are not covered by the licence. Issues and pull requests are welcome.
+Built by [Unitech Supplies](https://unitech-supplies.com). Code is MIT licensed (see `LICENSE`); the Unitech name and logo are not covered by the licence (see `BRAND.md`). Issues and pull requests are welcome.
