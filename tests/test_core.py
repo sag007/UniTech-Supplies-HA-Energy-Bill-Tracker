@@ -111,6 +111,20 @@ def test_dollar_target_counts_supply_charge():
     assert t.on_track(now) is False
 
 
+def test_projection_does_not_scale_opening_balance():
+    t = make(days=30)
+    t.settings.opening_balance = 100.0
+    t.settings.opening_export_kwh = -20.0   # 20 kWh net imported before tracking
+    t.add_energy(START + timedelta(days=1), export_kwh=400.0)   # $20 credit
+    now = START + timedelta(days=10)
+    # tracked -20 scaled x3 = -60, plus fixed opening 100, plus 30 supply
+    assert abs(t.projected_bill(now) - (-60 + 100 + 30)) < 1e-9
+    # tracked net -400 scaled x3 = -1200, opening net +20 kWh imported
+    assert abs(t.projected_net_kwh(now) - (-1200 + 20)) < 1e-9
+    # bill so far still includes the opening balance once
+    assert abs(t.bill_estimate(now) - (-20 + 100 + 10)) < 1e-9
+
+
 def test_legacy_target_migrates_with_sign_flip():
     s = core.Settings.from_dict({"target_net_kwh": -120, "cycle_days": 30})
     assert s.target_kwh == 120

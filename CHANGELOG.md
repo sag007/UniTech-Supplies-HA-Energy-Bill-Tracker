@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.2
+- Fix: the projected bill and projected net kWh no longer scale the opening balance / opening net kWh. They are fixed carry-overs, added once; only energy tracked this cycle is projected.
+
 ## 1.3.1
 - kWh target uses the same sign convention as the money target: negative = you are owed, positive = you owe.
 

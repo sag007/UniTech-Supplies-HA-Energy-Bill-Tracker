@@ -70,7 +70,7 @@ Both targets are written the way a bill reads: **positive = you owe, negative = 
 
 ### Unpaid bills and the opening balance
 
-If you have a bill you have not paid yet (or charges from before you started tracking), enter it as **Opening balance**. The tracker adds it to *Bill so far*, so the controller keeps working towards your target until the balance is cleared. When you pay it, set the opening balance back to `0`. When a new bill arrives, update **Last bill amount** and **Last bill period end** (this also moves the cycle start to the next day), or just edit the opening balance. **Set target bill to last bill** copies the last bill amount into the target ("pay no more than last time").
+If you have a bill you have not paid yet (or charges from before you started tracking), enter it as **Opening balance**. The tracker adds it to *Bill so far*, so the controller keeps working towards your target until the balance is cleared. The opening balance is treated as a fixed amount: it counts once in *Bill so far* and in the projected bill, and is never scaled up over the rest of the cycle (only energy tracked this cycle is projected). When you pay it, set the opening balance back to `0`. When a new bill arrives, update **Last bill amount** and **Last bill period end** (this also moves the cycle start to the next day), or just edit the opening balance. **Set target bill to last bill** copies the last bill amount into the target ("pay no more than last time").
 
 **Sensors**
 - Grid import / export / solar production this cycle (kWh)

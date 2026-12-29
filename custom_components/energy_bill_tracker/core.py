@@ -317,13 +317,21 @@ class Tracker:
     def projected_net_kwh(self, now: datetime) -> float | None:
         if not self._can_project(now):
             return None
-        return self.net_kwh * self._scale(now)
+        # The opening figure is a fixed carry-over: only tracked usage is projected.
+        tracked_net = self.import_kwh - self.export_kwh
+        return tracked_net * self._scale(now) - self.settings.opening_export_kwh
 
     def projected_bill(self, now: datetime) -> float | None:
-        """Cycle-end bill if the rest of the cycle looks like the part so far."""
+        """Cycle-end bill if the rest of the cycle looks like the part so far.
+
+        Tracked import/export is scaled up to the whole cycle. The opening
+        balance (an unpaid bill or charges from before tracking) is a fixed
+        amount and is added once, unscaled.
+        """
         if not self._can_project(now):
             return None
-        energy = self.energy_cost() * self._scale(now)
+        tracked = self.import_cost() - self.export_credit()
+        energy = tracked * self._scale(now) + self.settings.opening_balance
         return energy + self.settings.daily_supply * self.total_days()
 
     # ------------------------------------------------------------------
